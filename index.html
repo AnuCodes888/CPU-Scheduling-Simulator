@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CPU Scheduling Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>CPU Scheduling Simulator</h1>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard -->
+        <section class="dashboard">
+
+            <div class="dashboard-card">
+                <h3>Total Processes</h3>
+                <p id="totalProcesses">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Algorithms</h3>
+                <p>4</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Subject</h3>
+                <p>OSPP</p>
+            </div>
+
+        </section>
+
+        <!-- Process Details -->
+        <section class="card">
+
+            <h2>Process Details</h2>
+
+            <div class="input-section">
+
+                <div>
+                    <label>Process ID</label>
+                    <input type="text" id="pid" placeholder="Example: P1">
+                </div>
+
+                <div>
+                    <label>Arrival Time</label>
+                    <input type="number" id="arrival" placeholder="0" min="0">
+                </div>
+
+                <div>
+                    <label>Burst Time</label>
+                    <input type="number" id="burst" placeholder="5" min="1">
+                </div>
+
+                <div>
+                    <label>Priority</label>
+                    <input type="number" id="priority" placeholder="1" min="1">
+                </div>
+
+            </div>
+
+            <button class="primary-btn" onclick="addProcess()">
+                + Add Process
+            </button>
+
+        </section>
+
+        <!-- Process Table -->
+        <section class="card">
+
+            <h2>Process Table</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process</th>
+                            <th>Arrival Time</th>
+                            <th>Burst Time</th>
+                            <th>Priority</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="processTable"></tbody>
+
+                </table>
+
+            </div>
+
+            <button class="reset-btn" onclick="resetAll()">
+                Reset All
+            </button>
+
+        </section>
+
+        <!-- Algorithm Selection -->
+        <section class="card">
+
+            <h2>Scheduling Algorithm</h2>
+
+            <div class="algorithm-section">
+
+                <div>
+                    <label>Select Algorithm</label>
+
+                    <select id="algorithm" onchange="toggleQuantum()">
+
+                        <option value="fcfs">FCFS</option>
+
+                        <option value="sjf">SJF</option>
+
+                        <option value="priority">
+                            Priority Scheduling
+                        </option>
+
+                        <option value="rr">Round Robin</option>
+
+                    </select>
+                </div>
+
+                <div id="quantumGroup" style="display:none">
+
+                    <label>Time Quantum</label>
+
+                    <input type="number" id="quantum"
+                           placeholder="Enter quantum" min="1">
+
+                </div>
+
+            </div>
+
+            <button class="calculate-btn" onclick="calculate()">
+                Calculate Results
+            </button>
+
+        </section>
+
+        <!-- Gantt Chart -->
+        <section class="card">
+
+            <h2>Gantt Chart</h2>
+
+            <div id="gantt" class="gantt-container">
+
+                <p class="empty-message">
+                    Your Gantt chart will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Results -->
+        <section class="card">
+
+            <h2>Scheduling Results</h2>
+
+            <div id="results">
+
+                <p class="empty-message">
+                    Calculate an algorithm to view results.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>CPU Scheduling Simulator | OSPP Mini Project</p>
+            <p>Designed using HTML, CSS and JavaScript</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
